@@ -1,0 +1,25 @@
+# OAuth credentials & secrets
+client_secret*.json
+credentials*.json
+token*.json
+token.pickle
+.env*
+
+# Python artifacts & environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated bundles, persistent OBS thumbnail cache & backups
+review_bundle/
+thumbnails/.obs_last_thumb.*
+*.bak
+
+test_4k_33mb.png
+presets_backup/
+thumbnails/
+
+test_4k_33mb.png
+presets_backup/
+thumbnails/

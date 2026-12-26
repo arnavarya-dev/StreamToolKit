@@ -1,0 +1,28 @@
+{
+  "name": "Just Chatting (Chill & Tech Talk)",
+  "defaultGame": "",
+  "defaultHook": "Late Night Chill & Talk",
+  "titleTemplate": "[HOOK] | Just Chatting",
+  "descriptionTemplate": "Just Chatting live with mixed English & Hindi live commentary — PC hardware and game dev talk.\n\nHanging out with the community, talking upcoming releases, builds, and whatever comes up in chat.\n\nPC Specs\nCPU: AMD Ryzen 7 9800X3D | GPU: RTX 5070 Ti | RAM: 32GB DDR5 | Monitor: 3440x1440 Ultrawide OLED\n\nChat Rules\n- English & Hindi chat welcome\n- Keep it chill, no spoilers\n\n#JustChatting #PCGaming #Thekedaar #IndianGaming #LiveStream",
+  "tags": [
+    "Just Chatting",
+    "Late Night Stream",
+    "PC Hardware",
+    "Game Dev Talk",
+    "Chill Live",
+    "Thekedaar",
+    "Thekedar",
+    "Indian Gaming",
+    "Hindi Live"
+  ],
+  "categoryId": "24",
+  "privacyStatus": "unlisted",
+  "latencyPreference": "ultraLow",
+  "enableDvr": true,
+  "enableAutoStart": false,
+  "enableAutoStop": false,
+  "madeForKids": false,
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "",
+  "thumbnail": ""
+}

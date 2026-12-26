@@ -1,0 +1,29 @@
+{
+  "name": "GTA VI (PC Ultrawide)",
+  "defaultGame": "GTA VI",
+  "defaultHook": "Open World & Missions",
+  "titleTemplate": "[HOOK] | [GAME] PC Ultrawide",
+  "descriptionTemplate": "[GAME] live on PC (3440x1440 ultrawide) with mixed English & Hindi live commentary — missions and roaming.\n\nChecking frame pacing, graphics settings, and open-world chaos on native ultrawide OLED.\n\nPC Specs\nCPU: AMD Ryzen 7 9800X3D | GPU: RTX 5070 Ti | RAM: 32GB DDR5 | Monitor: 3440x1440 Ultrawide OLED\n\nChat Rules\n- English & Hindi chat welcome\n- Keep it chill, no spoilers\n\n#GAME_TAG #Ultrawide #Thekedaar #IndianGaming #LiveStream",
+  "tags": [
+    "[GAME]",
+    "GTA 6",
+    "Grand Theft Auto VI",
+    "GTA 6 PC",
+    "Ultrawide Gaming",
+    "Open World",
+    "Thekedaar",
+    "Thekedar",
+    "Indian Gaming",
+    "Hindi Live"
+  ],
+  "categoryId": "20",
+  "privacyStatus": "unlisted",
+  "latencyPreference": "ultraLow",
+  "enableDvr": true,
+  "enableAutoStart": false,
+  "enableAutoStop": false,
+  "madeForKids": false,
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "",
+  "thumbnail": ""
+}

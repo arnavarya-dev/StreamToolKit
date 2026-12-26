@@ -1,0 +1,29 @@
+{
+  "name": "Valorant & Competitive FPS",
+  "defaultGame": "Valorant",
+  "defaultHook": "Ranked Grind",
+  "titleTemplate": "[HOOK] | [GAME] Live",
+  "descriptionTemplate": "[GAME] ranked live on PC with mixed English & Hindi live commentary — comms and clutches.\n\nGrinding competitive lobbies with squad callouts, aim warmups, and questionable peeks.\n\nPC Specs\nCPU: AMD Ryzen 7 9800X3D | GPU: RTX 5070 Ti | RAM: 32GB DDR5 | Monitor: 3440x1440 Ultrawide OLED\n\nChat Rules\n- English & Hindi chat welcome\n- Keep it chill, no spoilers\n\n#GAME_TAG #FPSGaming #Thekedaar #IndianGaming #LiveStream",
+  "tags": [
+    "[GAME]",
+    "[GAME] Live",
+    "[GAME] Ranked",
+    "FPS Live",
+    "Competitive FPS",
+    "Tactical Shooter",
+    "Thekedaar",
+    "Thekedar",
+    "Indian Gaming",
+    "Hindi Live"
+  ],
+  "categoryId": "20",
+  "privacyStatus": "unlisted",
+  "latencyPreference": "ultraLow",
+  "enableDvr": true,
+  "enableAutoStart": false,
+  "enableAutoStop": false,
+  "madeForKids": false,
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "",
+  "thumbnail": ""
+}

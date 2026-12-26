@@ -1,0 +1,28 @@
+{
+  "name": "Co-op & Squad Games",
+  "defaultGame": "",
+  "defaultHook": "Squad Chaos",
+  "titleTemplate": "[HOOK] | [GAME] Co-op Live",
+  "descriptionTemplate": "[GAME] co-op live on PC with mixed English & Hindi live commentary — squad comms and chaos.\n\nJumping in with the squad for missions, bad calls, and plenty of chaotic moments.\n\nPC Specs\nCPU: AMD Ryzen 7 9800X3D | GPU: RTX 5070 Ti | RAM: 32GB DDR5 | Monitor: 3440x1440 Ultrawide OLED\n\nChat Rules\n- English & Hindi chat welcome\n- Keep it chill, no spoilers\n\n#GAME_TAG #CoopGaming #Thekedaar #IndianGaming #LiveStream",
+  "tags": [
+    "[GAME]",
+    "Co-op Games",
+    "Squad Gaming",
+    "Multiplayer",
+    "Funny Moments",
+    "Thekedaar",
+    "Thekedar",
+    "Indian Gaming",
+    "Hindi Live"
+  ],
+  "categoryId": "20",
+  "privacyStatus": "unlisted",
+  "latencyPreference": "ultraLow",
+  "enableDvr": true,
+  "enableAutoStart": false,
+  "enableAutoStop": false,
+  "madeForKids": false,
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "",
+  "thumbnail": ""
+}
