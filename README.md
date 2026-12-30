@@ -37,7 +37,7 @@ Both `enableAutoStart` and `enableAutoStop` default to `false` across all preset
 
 ## OBS Studio Sync Behavior
 
-- **Close OBS before syncing:** When `obs64.exe` is running, `obs_sync.py` skips writing `basic.ini` by default so OBS does not overwrite changes on exit or profile switch. Close OBS before running (or pass `obs_force_while_running=True` programmatically if you explicitly want to override).
+- **Close OBS before syncing.** When `obs64.exe` is running, skip writes to `basic.ini`. Never use the programmatic override. OBS can overwrite changes on exit or profile switch.
 - Each profile's `basic.ini` is backed up to `basic.ini.bak` and updated atomically via a temp file + `os.fsync()` + `os.replace()`, preserving UTF-8 BOM, line endings, and all non-`[YouTube]` sections.
 - Writes `RememberSettings=true` alongside `Title`, `Description`, `Privacy`, `CategoryID`, `Latency`, `MadeForKids`, `DVR`, and `ThumbnailFile`.
 - Cropped or converted (`.webp` / oversize) thumbnails are copied to `thumbnails/.obs_last_thumb.(jpg|png)` so OBS never points to a deleted temp file or unsupported `.webp` path.
