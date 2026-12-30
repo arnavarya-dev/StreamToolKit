@@ -171,10 +171,17 @@ def create_broadcast(
 
         obs_thumb_path: Path | None = None
         if prepared is not None:
-            obs_thumb_path = thumb_mod.persist_obs_thumbnail(
-                prepared,
-                thumbnails_dir=thumbnails_dir,
-            )
+            try:
+                obs_thumb_path = thumb_mod.persist_obs_thumbnail(
+                    prepared,
+                    thumbnails_dir=thumbnails_dir,
+                )
+            except OSError as exc:
+                _emit(
+                    on_progress,
+                    f"[WARN] Could not cache OBS thumbnail ({exc}); syncing OBS without thumbnail.",
+                )
+                obs_thumb_path = None
 
         sync_result = obs_sync.sync_obs_profiles(
             title=title,
