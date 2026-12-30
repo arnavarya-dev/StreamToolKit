@@ -118,7 +118,6 @@ class BroadcastRequest:
     prepared_thumbnail: PreparedThumbnail | None = None
     stream_id: str | None = None
     stream_title: str | None = None
-    obs_force_while_running: bool = False
 
 
 @dataclass
@@ -130,7 +129,7 @@ class ObsSyncResult:
     failed_profiles: dict[str, str] = field(default_factory=dict)
     skipped_reason: str | None = None
     warnings: list[str] = field(default_factory=list)
-    obs_running: bool = False
+    obs_running: bool | None = None
 
 
 @dataclass
@@ -189,7 +188,7 @@ class DryRunReport:
     self_test_failures: list[str] = field(default_factory=list)
     obs_profiles: list[Path] = field(default_factory=list)
     obs_discovery_error: str | None = None
-    obs_running: bool = False
+    obs_running: bool | None = None
     lint_channel: bool = False
     failures: int = 0
 

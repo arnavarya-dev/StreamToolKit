@@ -8,7 +8,7 @@ This file captures durable architectural decisions, guardrails, and future plans
 - **Deferred:** Consider a PySide6 desktop UI (`broadcast_manager/gui.py`) running `core.py` inside `QThread` / `QRunnable` workers, only if requested. OBS plugin evaluation is also deferred.
 
 ## 2026-12-26 — Manual Go Live & YouTube API Safety
-- **Decision:** Default `enableAutoStart` and `enableAutoStop` to `false` in preset schema validation, all presets, and `liveBroadcasts.insert()` `contentDetails` for manual operation. Custom presets can override these defaults. Keep both flags false for manual start and stop.
+- **Decision:** Default `enableAutoStart` and `enableAutoStop` to `false` in preset schema validation, all presets, and `liveBroadcasts.insert()` `contentDetails` for manual operation. Reject either flag when enabled during validation and before API insertion.
 - **Decision:** Complete all prompts and validations (title `1..100`, description `<= 5000`, thumbnail preparation, OAuth, `list_live_streams()`, stream selection) before calling `liveBroadcasts.insert()`.
 - **Decision:** Send `part="snippet"` only on `videos().update()` (status is already set on insert).
 - **Decision:** Retry post-insert YouTube calls (`videos.update`, `thumbnails.set`, `liveBroadcasts.bind`) up to 2 times with a 1.5s delay strictly on transient `HTTP 404` propagation errors; wrap any post-insert failure in `PartialBroadcastError` and offer optional deletion in the CLI.
@@ -29,9 +29,8 @@ This file captures durable architectural decisions, guardrails, and future plans
 
 ## 2026-12-26 — Safe OBS `basic.ini` Sync
 - **Decision:** Update `[YouTube]` keys (`Title`, `Description`, `Privacy`, `CategoryID`, `Latency`, `MadeForKids`, `DVR`, `ThumbnailFile`, `RememberSettings=true`) across all OBS profiles using a line-preserving updater that preserves UTF-8 BOM, original EOL (`\r\n` vs `\n`), and all unrelated sections/keys (including `RefreshToken`, `Token`, `AutoStart`, `AutoStop`).
-- **Decision:** Back up each `basic.ini` to `basic.ini.bak`, write atomically via same-directory temp file + `os.fsync()` + `os.replace()`, and skip syncing whenever `obs64.exe` is running (never use the override).
+- **Decision:** Back up each `basic.ini` to `basic.ini.bak`, write atomically via same-directory temp file + `os.fsync()` + `os.replace()`, and skip syncing whenever `obs64.exe` is running or its state is unknown.
 - **Compatibility:** Preserve comments, key case and unrelated settings during updates. OBS profile auto-start and auto-stop settings are independent of the preset payload and are left unchanged. Check them separately.
-- **Known limitation:** The programmatic request flag `obs_force_while_running` bypasses the running-process check. Close OBS before syncing.
 - **Deferred:** Evaluate OBS WebSocket if live updates become necessary.
 
 ## Repository hygiene and verification

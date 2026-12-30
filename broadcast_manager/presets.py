@@ -174,6 +174,12 @@ def validate_preset_data(data: Any) -> list[str]:
     for key in OPTIONAL_BOOL_KEYS:
         if key in data and not isinstance(data[key], bool):
             issues.append(f"'{key}' must be a bool, got {type(data[key]).__name__}")
+        elif data.get(key) is True:
+            issues.append(f"'{key}' must be false for manual broadcast control.")
+
+    for key in ("autoStart", "autoStop"):
+        if key in data:
+            issues.append(f"Unsupported '{key}'. Omit this key for manual control.")
 
     if "tags" in data:
         tags_val = data["tags"]

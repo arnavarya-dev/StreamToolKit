@@ -31,13 +31,13 @@ Run using the local virtual environment:
 
 ## Manual Go Live Behavior
 
-Both `enableAutoStart` and `enableAutoStop` default to `false` across all presets (and in the API payload if omitted from custom presets). You remain in full control and click **Go Live** and **End Stream** manually in YouTube Studio / OBS.
+Omit `enableAutoStart` and `enableAutoStop` or set both to `false`. Preset validation and API insertion reject automatic start or stop. You remain in full control and click **Go Live** and **End Stream** manually in YouTube Studio / OBS.
 
 > **Workflow Warning:** Because this tool creates the YouTube Live broadcast via the Data API, select the **existing broadcast** in OBS (or stream directly to the bound stream key) instead of clicking **Create Broadcast** again inside OBS.
 
 ## OBS Studio Sync Behavior
 
-- **Close OBS before syncing.** When `obs64.exe` is running, skip writes to `basic.ini`. Never use the programmatic override. OBS can overwrite changes on exit or profile switch.
+- **Close OBS before syncing.** Sync skips writes to `basic.ini` if `obs64.exe` is running or its status cannot be verified. OBS can overwrite changes on exit or profile switch.
 - Each profile's `basic.ini` is backed up to `basic.ini.bak` and updated atomically via a temp file + `os.fsync()` + `os.replace()`, preserving UTF-8 BOM, line endings, and all non-`[YouTube]` sections.
 - Writes `RememberSettings=true` alongside `Title`, `Description`, `Privacy`, `CategoryID`, `Latency`, `MadeForKids`, `DVR`, and `ThumbnailFile`.
 - Cropped or converted (`.webp` / oversize) thumbnails are copied to `thumbnails/.obs_last_thumb.(jpg|png)` so OBS never points to a deleted temp file or unsupported `.webp` path.

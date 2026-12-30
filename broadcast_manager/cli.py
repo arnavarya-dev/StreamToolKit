@@ -195,7 +195,8 @@ def print_dry_run_report(report: Any) -> None:
     if report.obs_discovery_error:
         print(f"  [WARN] {report.obs_discovery_error}")
     else:
-        print(f"  OBS running (obs64.exe): {report.obs_running}")
+        state = "unknown" if report.obs_running is None else str(report.obs_running)
+        print(f"  OBS running (obs64.exe): {state}")
         print(f"  Detected {len(report.obs_profiles)} profile(s):")
         for profile in report.obs_profiles:
             print(f"    - {profile.name}  ({profile / 'basic.ini'})")

@@ -188,7 +188,9 @@ def insert_broadcast(
     enable_auto_stop: bool = False,
     scheduled_start_time: str | None = None,
 ) -> dict[str, Any]:
-    """Insert a new YouTube Live broadcast with manual go-live defaults."""
+    """Insert a manual-only broadcast, including for direct API callers."""
+    if enable_auto_start is not False or enable_auto_stop is not False:
+        raise ValueError("Automatic broadcast start and stop are not supported.")
     start_time = scheduled_start_time or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     body = {
         "snippet": {

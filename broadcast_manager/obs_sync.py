@@ -43,8 +43,8 @@ def discover_obs_profiles() -> tuple[list[Path], str | None]:
         return [], f"Cannot access OBS profiles folder ({root}): {exc}"
 
 
-def is_obs_running() -> bool:
-    """Check whether obs64.exe is currently running on Windows."""
+def is_obs_running() -> bool | None:
+    """Return None when Windows cannot confirm the process state."""
     try:
         res = subprocess.run(
             ["tasklist", "/FI", "IMAGENAME eq obs64.exe", "/NH"],
@@ -53,9 +53,11 @@ def is_obs_running() -> bool:
             timeout=5,
             check=False,
         )
-        return "obs64.exe" in (res.stdout or "").lower()
-    except Exception:
-        return False
+        if res.returncode or not res.stdout.strip():
+            return None
+        return "obs64.exe" in res.stdout.lower()
+    except (OSError, subprocess.SubprocessError, UnicodeError):
+        return None
 
 
 def update_ini_section_exact(text: str, section: str, updates: dict[str, str]) -> str:
@@ -153,10 +155,8 @@ def sync_obs_profiles(
     made_for_kids: bool,
     enable_dvr: bool,
     thumb_path: Path | None,
-    force_while_running: bool = False,
     on_progress: Callable[[str], None] | None = None,
     profiles_override: list[Path] | None = None,
-    obs_running_override: bool | None = None,
 ) -> ObsSyncResult:
     """Update [YouTube] broadcast settings across every OBS profile's basic.ini safely."""
     result = ObsSyncResult()
@@ -180,28 +180,18 @@ def sync_obs_profiles(
         _emit(on_progress, f"[INFO] {msg}")
         return result
 
-    obs_running = is_obs_running() if obs_running_override is None else obs_running_override
-    result.obs_running = obs_running
-
-    if obs_running and not force_while_running:
+    result.obs_running = is_obs_running()
+    if result.obs_running is not False:
         msg = (
-            "OBS (obs64.exe) is currently running; skipped basic.ini sync so OBS does not "
-            "overwrite changes on exit or profile switch. Close OBS and re-sync, or pass "
-            "force_while_running=True to override."
+            "Cannot verify whether OBS is running. Skipping basic.ini sync."
+            if result.obs_running is None
+            else "OBS (obs64.exe) is running. Close OBS before syncing basic.ini."
         )
         result.skipped_reason = msg
         result.skipped_profiles = [p.name for p in profiles]
         result.warnings.append(msg)
         _emit(on_progress, f"[WARN] {msg}")
         return result
-
-    if obs_running and force_while_running:
-        msg = (
-            "obs64.exe is running and force_while_running=True was set; OBS may overwrite "
-            "the active profile's basic.ini on exit or profile switch."
-        )
-        result.warnings.append(msg)
-        _emit(on_progress, f"[WARN] {msg}")
 
     safe_thumb_str = ""
     if thumb_path is not None:

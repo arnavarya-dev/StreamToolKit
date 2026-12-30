@@ -34,7 +34,6 @@ def create_broadcast(
     on_progress: Callable[[str], None] | None = None,
     thumbnails_dir: Path = thumb_mod.THUMBNAILS_DIR,
     obs_profiles_override: list[Path] | None = None,
-    obs_running_override: bool | None = None,
 ) -> BroadcastResult:
     """Create a YouTube Live broadcast, update metadata, upload thumbnail, bind stream, and sync OBS.
 
@@ -192,10 +191,8 @@ def create_broadcast(
             made_for_kids=preset.made_for_kids,
             enable_dvr=preset.enable_dvr,
             thumb_path=obs_thumb_path,
-            force_while_running=request.obs_force_while_running,
             on_progress=on_progress,
             profiles_override=obs_profiles_override,
-            obs_running_override=obs_running_override,
         )
 
         return BroadcastResult(
@@ -428,18 +425,16 @@ def run_self_tests() -> tuple[list[str], list[str]]:
             except PresetValidationError:
                 pass
 
-            bad_auto = {**valid, "enableAutoStart": "true"}
-            try:
-                preset_mod.parse_preset(tdir / "bad_auto.json", bad_auto)
-                raise AssertionError("Expected non-bool enableAutoStart to be rejected")
-            except PresetValidationError:
-                pass
+            for key in ("enableAutoStart", "enableAutoStop", "autoStart", "autoStop"):
+                for value in (True, "true", 1):
+                    issues = preset_mod.validate_preset_data({**valid, key: value})
+                    assert any(key in issue for issue in issues), (key, value)
 
             parsed_defaults = preset_mod.parse_preset(tdir / "defaults.json", valid)
             assert parsed_defaults.enable_auto_start is False
             assert parsed_defaults.enable_auto_stop is False
 
-        _check("Strict preset validation (bool enableDvr/autoStart, list tags)", _test_strict_validation)
+        _check("Strict preset validation (manual start/stop, bool enableDvr, list tags)", _test_strict_validation)
 
         # 9. update_ini_section_exact() preserves UTF-8 BOM, CRLF, unrelated sections, writes RememberSettings=true
         def _test_ini_sync() -> None:
@@ -453,35 +448,30 @@ def run_self_tests() -> tuple[list[str], list[str]]:
             ).encode("utf-8")
             ini_file.write_bytes(orig_bytes)
 
-            # Verify skip when OBS running
-            skipped = obs_sync.sync_obs_profiles(
-                title="New Title",
-                description="Line 1\nLine 2",
-                privacy_status="unlisted",
-                category_id="20",
-                latency="ultraLow",
-                made_for_kids=False,
-                enable_dvr=True,
-                thumb_path=None,
-                profiles_override=[prof_dir],
-                obs_running_override=True,
-            )
-            assert skipped.updated_profiles == [] and skipped.skipped_profiles == ["obs_profile"]
-            assert ini_file.read_bytes() == orig_bytes
+            from unittest.mock import patch
 
-            # Verify atomic update preserves BOM, CRLF, unrelated sections, RememberSettings=true, and writes .bak
-            synced = obs_sync.sync_obs_profiles(
-                title="New Title",
-                description="Line 1\nLine 2",
-                privacy_status="unlisted",
-                category_id="20",
-                latency="ultraLow",
-                made_for_kids=False,
-                enable_dvr=True,
-                thumb_path=None,
-                profiles_override=[prof_dir],
-                obs_running_override=False,
-            )
+            def sync_test_profile():
+                return obs_sync.sync_obs_profiles(
+                    title="New Title",
+                    description="Line 1\nLine 2",
+                    privacy_status="unlisted",
+                    category_id="20",
+                    latency="ultraLow",
+                    made_for_kids=False,
+                    enable_dvr=True,
+                    thumb_path=None,
+                    profiles_override=[prof_dir],
+                )
+
+            for state in (True, None):
+                with patch.object(obs_sync, "is_obs_running", return_value=state):
+                    skipped = sync_test_profile()
+                assert skipped.updated_profiles == [] and skipped.skipped_profiles == ["obs_profile"]
+                assert ini_file.read_bytes() == orig_bytes
+                assert not (prof_dir / "basic.ini.bak").exists()
+
+            with patch.object(obs_sync, "is_obs_running", return_value=False):
+                synced = sync_test_profile()
             assert synced.updated_profiles == ["obs_profile"]
             new_raw = ini_file.read_bytes()
             assert new_raw.startswith(b"\xef\xbb\xbf"), "UTF-8 BOM was lost"
@@ -577,6 +567,6 @@ def run_dry_run(
     profiles, err = obs_sync.discover_obs_profiles()
     report.obs_profiles = profiles
     report.obs_discovery_error = err
-    report.obs_running = obs_sync.is_obs_running() if not err else False
+    report.obs_running = obs_sync.is_obs_running() if not err else None
 
     return report
