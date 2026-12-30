@@ -15,11 +15,6 @@ venv/
 review_bundle/
 thumbnails/.obs_last_thumb.*
 *.bak
-
-test_4k_33mb.png
 presets_backup/
 thumbnails/
-
-test_4k_33mb.png
-presets_backup/
-thumbnails/
+streamtoolkit_all.txt

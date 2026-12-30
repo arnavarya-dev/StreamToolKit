@@ -1,7 +1,7 @@
 {
   "name": "Story / Single-Player",
   "defaultGame": "",
-  "defaultHook": "Story Playthrough",
+  "defaultHook": "Main Story",
   "titleTemplate": "[HOOK] | [GAME] Playthrough",
   "descriptionTemplate": "[GAME] live on PC with mixed English & Hindi live commentary — chill story playthrough, no spoilers.\n\nTaking our time with the story, cutscenes, and side quests. Please avoid spoilers and backseating.\n\nPC Specs\nCPU: AMD Ryzen 7 9800X3D | GPU: RTX 5070 Ti | RAM: 32GB DDR5 | Monitor: 3440x1440 Ultrawide OLED\n\nChat Rules\n- English & Hindi chat welcome\n- Keep it chill, no spoilers\n\n#GAME_TAG #StoryGames #Thekedaar #IndianGaming #LiveStream",
   "tags": [
